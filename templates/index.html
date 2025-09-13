@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Precautions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <h1>Health Precautions for Diseases</h1>
+            <p class="tagline">Get the latest health precautions for diseases like dengue, flu, and more!</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="form-section">
+            <h2>Enter a Disease</h2>
+            <p class="instruction">Type the name of the disease or fever below and get the recommended precautions:</p>
+            <div class="input-container">
+                <input type="text" id="disease" placeholder="e.g., Dengue, Flu, COVID-19">
+                <button class="submit-btn" onclick="getPrecautions()">Get Precautions</button>
+            </div>
+        </section>
+
+        <section id="precautions-section" class="precautions-section">
+            <h2>Precautions:</h2>
+            <p id="precautions" class="precautions-text">Please enter a disease to see the precautions.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p>Developed with ❤️ for public health awareness.</p>
+        </div>
+    </footer>
+
+    <script>
+        async function getPrecautions() {
+            const disease = document.getElementById("disease").value.trim();
+
+            if (!disease) {
+                alert("Please enter a disease.");
+                return;
+            }
+
+            try {
+                const response = await fetch('/get_precautions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ disease: disease }),
+                });
+
+                const data = await response.json();
+                document.getElementById("precautions").innerHTML = data.precautions;
+            } catch (error) {
+                console.error("Error fetching precautions:", error);
+                document.getElementById("precautions").innerHTML = "Error fetching precautions. Please try again later.";
+            }
+        }
+    </script>
+</body>
+
+</html>
